@@ -33,7 +33,7 @@ with st.sidebar:
         "k (chunks to retrieve)",
         min_value=1,
         max_value=10,
-        value=7,
+        value=10,
         help="Number of relevant chunks fetched from the vector store."
     )
 
@@ -125,18 +125,18 @@ if st.button("Submit", type="primary"):
                 if response_type == "Answer only":
 
                     st.subheader("Answer")
-                    st.write(result["answer"].replace("$", "\\$"))
+                    st.write(result["answer"])
 
                 # -- Answer + Relevant Chunks -------------------
                 else:
 
                     st.subheader("Answer")
-                    st.write(result["answer"].replace("$", "\\$"))
+                    st.write(result["answer"])
 
                     st.subheader("Relevant Chunks")
                     for i, chunk in enumerate(result["relevant_chunks"], start=1):
                         with st.expander(f"Chunk {i}"):
-                            st.write(chunk.replace("$", "\\$"))
+                            st.write(chunk)
 
             else:
                 st.error(
